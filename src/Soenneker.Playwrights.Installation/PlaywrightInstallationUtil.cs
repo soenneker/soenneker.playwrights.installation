@@ -43,7 +43,8 @@ public sealed class PlaywrightInstallationUtil : IPlaywrightInstallationUtil
                 requiresHeadlessShell = _requiresHeadlessShell;
             }
 
-            logger.LogDebug("Ensuring Playwright {Browser} is installed...", options.Browser);
+            if (logger.IsEnabled(LogLevel.Debug))
+                logger.LogDebug("Ensuring Playwright {Browser} is installed...", options.Browser);
 
             string playwrightPath = options.BrowsersPath ?? GetPlaywrightPath();
 
