@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using Soenneker.Playwrights.Installation.Abstract;
@@ -155,19 +154,13 @@ public sealed class PlaywrightInstallationUtil : IPlaywrightInstallationUtil
 
     private static string[] BuildInstallArgs(PlaywrightInstallationOptions options, bool? requiresHeadlessShell)
     {
-        var args = new List<string>(4) { "install" };
-
-        if (options.WithDeps)
-            args.Add("--with-deps");
-
         bool canSkipHeadlessShell = !options.Browser.Equals("chromium", StringComparison.OrdinalIgnoreCase) || requiresHeadlessShell is not true;
 
-        if (options.NoShell && canSkipHeadlessShell)
-            args.Add("--no-shell");
+        bool noShell = options.NoShell && canSkipHeadlessShell;
+        if (options.WithDeps)
+            return noShell ? ["install", "--with-deps", "--no-shell", options.Browser] : ["install", "--with-deps", options.Browser];
 
-        args.Add(options.Browser);
-
-        return [.. args];
+        return noShell ? ["install", "--no-shell", options.Browser] : ["install", options.Browser];
     }
 
     public string GetPlaywrightPath()
