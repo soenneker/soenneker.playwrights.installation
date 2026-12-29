@@ -48,9 +48,9 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.Playwright" Version="1.66.1" />
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.166" />
-        <PackageReference Include="Soenneker.Utils.Directory" Version="11.0.1026" />
-        <PackageReference Include="Soenneker.Utils.Runtime" Version="11.0.1233" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.169" />
+        <PackageReference Include="Soenneker.Utils.Directory" Version="11.0.1027" />
+        <PackageReference Include="Soenneker.Utils.Runtime" Version="11.0.1235" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
